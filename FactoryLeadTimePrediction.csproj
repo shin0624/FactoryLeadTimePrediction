@@ -13,6 +13,7 @@
     <PackageReference Include="Microsoft.ML.ImageAnalytics" Version="6.0.0" />
     <PackageReference Include="Microsoft.ML.LightGbm" Version="6.0.0" />
     <PackageReference Include="Microsoft.ML.Vision" Version="6.0.0" />
+    <PackageReference Include="Onnxify.TorchSharp" Version="0.3.11" />
     <PackageReference Include="SciSharp.TensorFlow.Redist" Version="2.16.0" />
     <PackageReference Include="TorchSharp" Version="0.107.0" />
     <PackageReference Include="TorchVision" Version="0.107.0" />

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\GitHubClone\\FactoryLeadTimePrediction\\FactoryLeadTimePrediction.csproj": {}
+    "C:\\GitHubClone\\FactoryLeadTimePrediction\\FactoryLeadTimePrediction.csproj": {}
   },
   "projects": {
-    "c:\\GitHubClone\\FactoryLeadTimePrediction\\FactoryLeadTimePrediction.csproj": {
+    "C:\\GitHubClone\\FactoryLeadTimePrediction\\FactoryLeadTimePrediction.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\GitHubClone\\FactoryLeadTimePrediction\\FactoryLeadTimePrediction.csproj",
+        "projectUniqueName": "C:\\GitHubClone\\FactoryLeadTimePrediction\\FactoryLeadTimePrediction.csproj",
         "projectName": "FactoryLeadTimePrediction",
-        "projectPath": "c:\\GitHubClone\\FactoryLeadTimePrediction\\FactoryLeadTimePrediction.csproj",
+        "projectPath": "C:\\GitHubClone\\FactoryLeadTimePrediction\\FactoryLeadTimePrediction.csproj",
         "packagesPath": "C:\\Users\\qjatn\\.nuget\\packages\\",
-        "outputPath": "c:\\GitHubClone\\FactoryLeadTimePrediction\\obj\\",
+        "outputPath": "C:\\GitHubClone\\FactoryLeadTimePrediction\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\qjatn\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -59,6 +59,10 @@
             "Microsoft.ML.Vision": {
               "target": "Package",
               "version": "[6.0.0, )"
+            },
+            "Onnxify.TorchSharp": {
+              "target": "Package",
+              "version": "[0.3.11, )"
             },
             "SciSharp.TensorFlow.Redist": {
               "target": "Package",

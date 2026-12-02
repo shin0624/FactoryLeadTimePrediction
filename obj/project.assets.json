@@ -8,7 +8,7 @@
           "build/_._": {}
         }
       },
-      "Google.Protobuf/3.30.2": {
+      "Google.Protobuf/3.34.0": {
         "type": "package",
         "compile": {
           "lib/net5.0/Google.Protobuf.dll": {
@@ -18,6 +18,23 @@
         "runtime": {
           "lib/net5.0/Google.Protobuf.dll": {
             "related": ".pdb;.xml"
+          }
+        }
+      },
+      "ICSharpCode.Decompiler/10.0.1.8346": {
+        "type": "package",
+        "dependencies": {
+          "System.Collections.Immutable": "9.0.0",
+          "System.Reflection.Metadata": "9.0.0"
+        },
+        "compile": {
+          "lib/netstandard2.0/ICSharpCode.Decompiler.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/netstandard2.0/ICSharpCode.Decompiler.dll": {
+            "related": ".xml"
           }
         }
       },
@@ -411,6 +428,25 @@
           }
         }
       },
+      "Microsoft.ML.OnnxRuntime.Managed/1.20.2": {
+        "type": "package",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        },
+        "compile": {
+          "lib/net8.0/Microsoft.ML.OnnxRuntime.dll": {
+            "related": ".pdb"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Microsoft.ML.OnnxRuntime.dll": {
+            "related": ".pdb"
+          }
+        },
+        "build": {
+          "build/netstandard2.0/_._": {}
+        }
+      },
       "Microsoft.ML.TensorFlow/6.0.0": {
         "type": "package",
         "dependencies": {
@@ -488,6 +524,55 @@
         },
         "runtime": {
           "lib/net6.0/Newtonsoft.Json.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Onnxify/0.3.11": {
+        "type": "package",
+        "dependencies": {
+          "Google.Protobuf": "3.34.0"
+        },
+        "compile": {
+          "lib/net8.0/Onnxify.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Onnxify.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Onnxify.Safetensors/0.3.11": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/Onnxify.Safetensors.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Onnxify.Safetensors.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Onnxify.TorchSharp/0.3.11": {
+        "type": "package",
+        "dependencies": {
+          "ICSharpCode.Decompiler": "10.0.1.8346",
+          "Microsoft.ML.OnnxRuntime.Managed": "1.20.2",
+          "Onnxify": "0.3.11",
+          "Onnxify.Safetensors": "0.3.11",
+          "TorchSharp": "0.107.0"
+        },
+        "compile": {
+          "lib/net8.0/Onnxify.TorchSharp.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Onnxify.TorchSharp.dll": {
             "related": ".xml"
           }
         }
@@ -788,6 +873,25 @@
           "lib/netcoreapp2.0/_._": {}
         }
       },
+      "System.Reflection.Metadata/9.0.0": {
+        "type": "package",
+        "dependencies": {
+          "System.Collections.Immutable": "9.0.0"
+        },
+        "compile": {
+          "lib/net8.0/System.Reflection.Metadata.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/System.Reflection.Metadata.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net8.0/_._": {}
+        }
+      },
       "System.Runtime.CompilerServices.Unsafe/6.1.2": {
         "type": "package",
         "compile": {
@@ -971,14 +1075,14 @@
         "netstandardtask/Mono.Cecil.pdb"
       ]
     },
-    "Google.Protobuf/3.30.2": {
-      "sha512": "Y2aOVLIt75yeeEWigg9V9YnjsEm53sADtLGq0gLhwaXpk3iu8tYSoauolyhenagA2sWno2TQ2WujI0HQd6s1Vw==",
+    "Google.Protobuf/3.34.0": {
+      "sha512": "a5US9akiNczS5kC7qBqYqJmnxHVQDITZD6GRRbwGHk/oa17EwOGE3PHIWFVeHTqCctq8mVjLSelwsxCkYYBinA==",
       "type": "package",
-      "path": "google.protobuf/3.30.2",
+      "path": "google.protobuf/3.34.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "google.protobuf.3.30.2.nupkg.sha512",
+        "google.protobuf.3.34.0.nupkg.sha512",
         "google.protobuf.nuspec",
         "lib/net45/Google.Protobuf.dll",
         "lib/net45/Google.Protobuf.pdb",
@@ -992,6 +1096,23 @@
         "lib/netstandard2.0/Google.Protobuf.dll",
         "lib/netstandard2.0/Google.Protobuf.pdb",
         "lib/netstandard2.0/Google.Protobuf.xml"
+      ]
+    },
+    "ICSharpCode.Decompiler/10.0.1.8346": {
+      "sha512": "9fgDEzAaK/eFWJu2QMvBf2WzkQh5KKKOL5h+e9l1aTlkAJyODrZdhqQyZIL2rzD/rwl8nzxYZ0HUn8792R7Uvw==",
+      "type": "package",
+      "path": "icsharpcode.decompiler/10.0.1.8346",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "DecompilerNuGetPackageIcon.png",
+        "PackageReadme.md",
+        "_manifest/spdx_2.2/manifest.spdx.json",
+        "_manifest/spdx_2.2/manifest.spdx.json.sha256",
+        "icsharpcode.decompiler.10.0.1.8346.nupkg.sha512",
+        "icsharpcode.decompiler.nuspec",
+        "lib/netstandard2.0/ICSharpCode.Decompiler.dll",
+        "lib/netstandard2.0/ICSharpCode.Decompiler.xml"
       ]
     },
     "libtorch-cpu-win-x64/2.10.0": {
@@ -1223,6 +1344,34 @@
         "mlnetlogo.png"
       ]
     },
+    "Microsoft.ML.OnnxRuntime.Managed/1.20.2": {
+      "sha512": "H+nwPC6/MRQr4td+zw9PqKeGafIXUO8R+LQWUtzrBo2kUimi6231ZXH3fqtyBNFajAAB+zzQ3k2xYdfOgKrp6w==",
+      "type": "package",
+      "path": "microsoft.ml.onnxruntime.managed/1.20.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE.txt",
+        "ORT_icon_for_light_bg.png",
+        "Privacy.md",
+        "README.md",
+        "ThirdPartyNotices.txt",
+        "build/netstandard2.0/Microsoft.ML.OnnxRuntime.Managed.targets",
+        "lib/net8.0-android34.0/Microsoft.ML.OnnxRuntime.dll",
+        "lib/net8.0-android34.0/Microsoft.ML.OnnxRuntime.pdb",
+        "lib/net8.0-android34.0/Microsoft.ML.OnnxRuntime.xml",
+        "lib/net8.0-ios17.2/Microsoft.ML.OnnxRuntime.dll",
+        "lib/net8.0-ios17.2/Microsoft.ML.OnnxRuntime.pdb",
+        "lib/net8.0-maccatalyst17.2/Microsoft.ML.OnnxRuntime.dll",
+        "lib/net8.0-maccatalyst17.2/Microsoft.ML.OnnxRuntime.pdb",
+        "lib/net8.0/Microsoft.ML.OnnxRuntime.dll",
+        "lib/net8.0/Microsoft.ML.OnnxRuntime.pdb",
+        "lib/netstandard2.0/Microsoft.ML.OnnxRuntime.dll",
+        "lib/netstandard2.0/Microsoft.ML.OnnxRuntime.pdb",
+        "microsoft.ml.onnxruntime.managed.1.20.2.nupkg.sha512",
+        "microsoft.ml.onnxruntime.managed.nuspec"
+      ]
+    },
     "Microsoft.ML.TensorFlow/6.0.0": {
       "sha512": "H4dh/UnpQkOUzS+fpdOrxxFJOFFpBJk0DT6F0a1YCmuTSDUVRIcA3BME164u3jWQCw7QxlI6NnqN2ENB5+5eyA==",
       "type": "package",
@@ -1302,6 +1451,59 @@
         "newtonsoft.json.13.0.3.nupkg.sha512",
         "newtonsoft.json.nuspec",
         "packageIcon.png"
+      ]
+    },
+    "Onnxify/0.3.11": {
+      "sha512": "PriIQ6WwaGARbF2Yerbkl3o+8MNyyZhEe7JBQZKvwJ5Ms8XgW9j5ao/yOEjkk876sizaMKn6wKqI+nepJL48VA==",
+      "type": "package",
+      "path": "onnxify/0.3.11",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "README.md",
+        "lib/net10.0/Onnxify.dll",
+        "lib/net10.0/Onnxify.xml",
+        "lib/net8.0/Onnxify.dll",
+        "lib/net8.0/Onnxify.xml",
+        "lib/netstandard2.0/Onnxify.dll",
+        "lib/netstandard2.0/Onnxify.xml",
+        "onnxify.0.3.11.nupkg.sha512",
+        "onnxify.nuspec"
+      ]
+    },
+    "Onnxify.Safetensors/0.3.11": {
+      "sha512": "WeLs1xTQMR4pMipqevch25dcodyLkhv0Vm2H+/AcKgNvEdcCp7QsY/eg3rDjyD/aEw9OJA6Cat0n09yDImyDow==",
+      "type": "package",
+      "path": "onnxify.safetensors/0.3.11",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "README.md",
+        "lib/net10.0/Onnxify.Safetensors.dll",
+        "lib/net10.0/Onnxify.Safetensors.xml",
+        "lib/net8.0/Onnxify.Safetensors.dll",
+        "lib/net8.0/Onnxify.Safetensors.xml",
+        "onnxify.safetensors.0.3.11.nupkg.sha512",
+        "onnxify.safetensors.nuspec"
+      ]
+    },
+    "Onnxify.TorchSharp/0.3.11": {
+      "sha512": "ciJAw26Q40v258SmRw9/fwFrKG7twA6MT70Weiup31lHKw5vqeoCFXKJ5Se1EyX21AeS6NDPwd/Qg9D/2N+JJQ==",
+      "type": "package",
+      "path": "onnxify.torchsharp/0.3.11",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "README.md",
+        "lib/net10.0/Onnxify.TorchSharp.dll",
+        "lib/net10.0/Onnxify.TorchSharp.xml",
+        "lib/net8.0/Onnxify.TorchSharp.dll",
+        "lib/net8.0/Onnxify.TorchSharp.xml",
+        "onnxify.torchsharp.0.3.11.nupkg.sha512",
+        "onnxify.torchsharp.nuspec"
       ]
     },
     "Protobuf.Text/0.6.0": {
@@ -1768,6 +1970,34 @@
         "version.txt"
       ]
     },
+    "System.Reflection.Metadata/9.0.0": {
+      "sha512": "ANiqLu3DxW9kol/hMmTWbt3414t9ftdIuiIU7j80okq2YzAueo120M442xk1kDJWtmZTqWQn7wHDvMRipVOEOQ==",
+      "type": "package",
+      "path": "system.reflection.metadata/9.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/System.Reflection.Metadata.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net8.0/_._",
+        "buildTransitive/netcoreapp2.0/System.Reflection.Metadata.targets",
+        "lib/net462/System.Reflection.Metadata.dll",
+        "lib/net462/System.Reflection.Metadata.xml",
+        "lib/net8.0/System.Reflection.Metadata.dll",
+        "lib/net8.0/System.Reflection.Metadata.xml",
+        "lib/net9.0/System.Reflection.Metadata.dll",
+        "lib/net9.0/System.Reflection.Metadata.xml",
+        "lib/netstandard2.0/System.Reflection.Metadata.dll",
+        "lib/netstandard2.0/System.Reflection.Metadata.xml",
+        "system.reflection.metadata.9.0.0.nupkg.sha512",
+        "system.reflection.metadata.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
     "System.Runtime.CompilerServices.Unsafe/6.1.2": {
       "sha512": "2hBr6zdbIBTDE3EhK7NSVNdX58uTK6iHW/P/Axmm9sl1xoGSLqDvMtpecn226TNwHByFokYwJmt/aQQNlO5CRw==",
       "type": "package",
@@ -1987,6 +2217,7 @@
       "Microsoft.ML.ImageAnalytics >= 6.0.0",
       "Microsoft.ML.LightGbm >= 6.0.0",
       "Microsoft.ML.Vision >= 6.0.0",
+      "Onnxify.TorchSharp >= 0.3.11",
       "SciSharp.TensorFlow.Redist >= 2.16.0",
       "TorchSharp >= 0.107.0",
       "TorchVision >= 0.107.0",
@@ -2051,6 +2282,10 @@
           "Microsoft.ML.Vision": {
             "target": "Package",
             "version": "[6.0.0, )"
+          },
+          "Onnxify.TorchSharp": {
+            "target": "Package",
+            "version": "[0.3.11, )"
           },
           "SciSharp.TensorFlow.Redist": {
             "target": "Package",
