@@ -10,6 +10,7 @@ using TorchSharp;
 using static TorchSharp.torch;
 using FactoryLeadTimePrediction.DeepLearning.B_TorchSharpGradCAM;
 using FactoryLeadTimePrediction.DeepLearning.C_OnnxExport;
+using FactoryLeadTimePrediction.DeepLearning.D_InjectionAnomaly;
 using System.ComponentModel.DataAnnotations;
 
 namespace FactoryLeadTimePrediction
@@ -51,8 +52,12 @@ namespace FactoryLeadTimePrediction
             //tsInstance.Step3_AnalyzeMisclassified(); // 단계 3 : 오분류 샘플 분석
 
             // ---------- DeepLearning C : ONNX 내보내기 ----------
-            var onnxInstance = OnnxExporter.Instance();
-            onnxInstance.Step1_TryExport();
+            // var onnxInstance = OnnxExporter.Instance();
+            // onnxInstance.Step1_TryExport();
+
+            // ---------- DeepLearning D : 사출성형 이상탐지 (1단계) ----------
+            var injectionInstance = InjectionAnomalyDetector.Instance();
+            injectionInstance.Step1_LoadAndSummarize();
         }
     }
 }

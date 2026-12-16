@@ -45,6 +45,8 @@ namespace FactoryLeadTimePrediction.DeepLearning.B_TorchSharpGradCAM
             public long PredictedLabel; // argmax 결과 (0 = defect / 1 = ok)
             public float[,] Heatmap = new float[0,0]; // 0 ~ 1로 정규화된 히트맵(7*7을 업샘플한 크기)
             public long ElapsedMs; // 소요시간
+
+            
         }
 
         public Result Explain(string imagePath, long? targetClass = null) // 이미지 1장의 Grad-CAM을 계산하는 메서드.
