@@ -98,5 +98,47 @@ namespace FactoryLeadTimePrediction.DeepLearning.D_InjectionAnomaly
             Console.WriteLine("       4종의 합집합을 최종 라벨로 삼는다.");
 
         }
+
+        public void Step2_Label() // iqr 기반 abnormal 라벨 생성 메서드
+        {
+            System.Console.WriteLine("==========[사출성형 이상탐지] 2단계 : IQR 라벨링 ==========");
+
+            //요약 데이터 로드를 위해 1단계 재실행
+            var loader = new InjectionCsvLoader();
+            var lots = loader.FilterByShotCount(loader.LoadAndSummarize(CsvPath));
+            System.Console.WriteLine($" 분석용 Lot : {lots.Count}개"); // 매번 csv를 다시 읽는 비용이 있긴 하나, 중간 파일을 캐시로 저장하고 읽을 떄 매번 최신 캐시인지를 관리해야 해서 휴먼에러 발생 가능성이 생김
+
+            //라벨링
+            var labeler = new IqrLabeler();
+            labeler.Label(lots);
+            labeler.PrintColumnContribution(lots);
+
+            //abnormal lot 목록
+            var abnormal = lots.Where(l => l.IsAbnormal).ToList();
+            System.Console.WriteLine();
+            System.Console.WriteLine($"---------- abnormal lots 번호 ({abnormal.Count}개)----------");
+            System.Console.WriteLine("  " + string.Join(", ", abnormal.Select(i => i.LotIndex)));
+
+            // 검산(abnormal lot의 크기 편향 확인)
+            System.Console.WriteLine();
+            System.Console.WriteLine($"---------- abnormal lot의 shot 수 분포----------");
+            var abnShots = abnormal.Select(l => l.ShotCount).ToArray();
+            var norShots = lots.Where(l => !l.IsAbnormal).Select(l=>l.ShotCount).ToArray();
+
+            Console.WriteLine($"  abnormal : 평균 {abnShots.Average(),8:N0} shot  (최소 {abnShots.Min():N0} / 최대 {abnShots.Max():N0})");
+            Console.WriteLine($"  normal   : 평균 {norShots.Average(),8:N0} shot  (최소 {norShots.Min():N0} / 최대 {norShots.Max():N0})");
+            Console.WriteLine($"  * 둘의 평균이 크게 다르면, 'Lot 크기'가 라벨에 영향을 준 것이다.");
+            Console.WriteLine($"    shot이 적은 Lot 대표값이 불안정해 쉽게 튄다. 설비 이상과는 다른 문제다.");
+            /*
+            lot 크기가 148 ~ 15108로 100배 차이가 났는데, shot 148개로 구한 평균은 15108개로 구한 평균보다 훨씬 불안정할 것
+            -> 만약 abnormal이 작은 lot에 몰려있다면, 이는 설비 이상으로 인한 것이 아니라 통계적 불안정으로 인한 것일 것.
+
+            */
+            Console.WriteLine();
+            Console.WriteLine("========== [2단계] 완료 ==========");
+            Console.WriteLine();
+            Console.WriteLine("다음 : 3단계 오토인코더");
+            Console.WriteLine("       normal Lot만으로 학습 -> 복원오차 임계값 설정 -> abnormal 탐지 평가");
+        }
     }
 }

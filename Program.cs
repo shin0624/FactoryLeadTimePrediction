@@ -56,7 +56,8 @@ namespace FactoryLeadTimePrediction
 
             // ---------- DeepLearning D : 사출성형 이상탐지 (1단계) ----------
             var injectionInstance = InjectionAnomalyDetector.Instance();
-            injectionInstance.Step1_LoadAndSummarize();
+            //injectionInstance.Step1_LoadAndSummarize(); // 1단계 : CSV 데이터 분석
+            injectionInstance.Step2_Label(); // 2단계 : IQR 라벨링
         }
     }
 }
