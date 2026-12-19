@@ -51,12 +51,12 @@ namespace FactoryLeadTimePrediction.DeepLearning.D_InjectionAnomaly
 
             var zeroVariance =  new List<string>();
 
-            for(int c = 0; c < injectionCsvLoader.FeatureNames.Length; c++)
+            for(int c = 0; c <InjectionCsvLoader.FeatureNames.Length; c++)
             {
                 var col = lots.Select(l => l.Mean[c]).ToArray();
                 float min = col.Min(), max = col.Max();
                 double avg = col.Average();
-                double std = Math.Sqrt(col.Select(v => (v - avg) * (v - avg)).Sum / col.Length);
+                double std = Math.Sqrt(col.Select(v => Math.Pow(v - avg, 2)).Sum() / col.Length);
 
                 Console.WriteLine($"  {InjectionCsvLoader.FeatureNames[c],-30} " + $"{min,12:F2} {max,12:F2} {avg,12:F2} {std,10:F4}");
 

@@ -11,7 +11,6 @@ using static TorchSharp.torch;
 using FactoryLeadTimePrediction.DeepLearning.B_TorchSharpGradCAM;
 using FactoryLeadTimePrediction.DeepLearning.C_OnnxExport;
 using FactoryLeadTimePrediction.DeepLearning.D_InjectionAnomaly;
-using System.ComponentModel.DataAnnotations;
 
 namespace FactoryLeadTimePrediction
 {

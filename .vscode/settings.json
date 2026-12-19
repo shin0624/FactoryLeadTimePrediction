@@ -1,0 +1,11 @@
+{
+  "dotnet.defaultSolution": "FactoryLeadTimePrediction.sln",
+  "dotnet.preferCSharpExtension": false,
+  "omnisharp.useModernNet": true,
+  "dotnet.server.useOmnisharp": false,
+  "dotnet.server.trace": "Information",
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  }
+}

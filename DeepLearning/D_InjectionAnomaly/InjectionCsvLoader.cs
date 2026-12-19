@@ -100,7 +100,7 @@ namespace FactoryLeadTimePrediction.DeepLearning.D_InjectionAnomaly
 
                 for(int i=0; i< featureIdx.Length; i++)
                 {
-                    if(!float.TryParse(cols[featureIdx[i], NumberStyles.Float, CultureInfo.InvariantCulture, out values[i]]))
+                    if(!float.TryParse(cols[featureIdx[i]], NumberStyles.Float, CultureInfo.InvariantCulture, out values[i]))
                     {
                         ok= false;
                         break;
@@ -188,7 +188,7 @@ namespace FactoryLeadTimePrediction.DeepLearning.D_InjectionAnomaly
 
         public List<LotSummary> FilterByShotCount(List<LotSummary> lots) // shot < 100 인 lot를 제거하는 메서드
         {
-            var kept = lots.Where(l => l.shotCount >= MinShotsPerLot).toList();
+            var kept = lots.Where(l => l.ShotCount >= MinShotsPerLot).ToList();
             System.Console.WriteLine($" shot < {MinShotsPerLot} 제거 : {lots.Count} -> {kept.Count}개" + $"({lots.Count - kept.Count}개 제외)");
 
             for(int i=0; i< kept.Count; i++)

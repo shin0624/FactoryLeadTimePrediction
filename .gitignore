@@ -8,7 +8,5 @@
 *.png
 *.jpg
 *.jpeg
-/CastingInspector.Wpf/bin
-/CastingInspector.Wpf/obj
 *.log
 /3DModel
