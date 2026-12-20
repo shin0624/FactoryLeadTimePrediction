@@ -26,5 +26,15 @@ namespace FactoryLeadTimePrediction.DeepLearning.D_InjectionAnomaly
         // Q1, Q3은 값 분포 범위 확인에 유용하므로 , 평균이 같아도 값 분포가 다르면 설비상태가 다르다고 판단 가능.
         // 라벨링 단계에서 4종 각각으로 iqr 이상치를 찾고 그 합집합을 abnornal로 판단
 
+        public bool AbnormalByMean;   // 평균   기준 단독 판정
+        public bool AbnormalByMedian; // 중앙값 기준 단독 판정
+        public bool AbnormalByQ1;     // Q1     기준 단독 판정
+        public bool AbnormalByQ3;     // Q3     기준 단독 판정
+        /*
+        합집합(IsAbnormal)만 남기면 "이 Lot이 왜 abnormal인가"를 되물을 수 없다.
+        지금 FN 7개의 출처를 확인하려는 목적이 정확히 그것이다.
+        학습에는 쓰지 않는다.
+        */
+
     }
 }

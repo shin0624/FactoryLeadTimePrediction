@@ -27,9 +27,19 @@ namespace FactoryLeadTimePrediction.DeepLearning.D_InjectionAnomaly
             union.UnionWith(byQ1);
             union.UnionWith(byQ3);
 
+            // foreach(var lot in lots)
+            // {
+            //     lot.IsAbnormal = union.Contains(lot.LotIndex); 
+            // }
+
             foreach(var lot in lots)
             {
-                lot.IsAbnormal = union.Contains(lot.LotIndex); 
+                lot.IsAbnormal       = union.Contains(lot.LotIndex);
+                lot.AbnormalByMean   = byMean.Contains(lot.LotIndex);
+                lot.AbnormalByMedian = byMedian.Contains(lot.LotIndex);
+                lot.AbnormalByQ1     = byQ1.Contains(lot.LotIndex);
+                lot.AbnormalByQ3     = byQ3.Contains(lot.LotIndex);
+                // HashSet.Contains는 O(1)이므로 381회 × 4 = 1,524회여도 비용은 무시할 수준
             }
 
             // ---------- 결과 출력 ----------
@@ -42,6 +52,41 @@ namespace FactoryLeadTimePrediction.DeepLearning.D_InjectionAnomaly
             Console.WriteLine($"  ----------------------");
             Console.WriteLine($"  합집합 : {union.Count,3}개  ({union.Count * 100.0 / lots.Count:F1}%)");
             Console.WriteLine($"  normal : {lots.Count - union.Count,3}개  <- 오토인코더 학습에 쓸 데이터");
+
+            // ---------- 라벨 출처 분석 ----------
+            Console.WriteLine();
+            Console.WriteLine("---------- abnormal 50개의 라벨 출처 ----------");
+
+            int all4   = lots.Count(l => l.AbnormalByMean && l.AbnormalByMedian && l.AbnormalByQ1 && l.AbnormalByQ3);
+            int noMean = lots.Count(l => l.IsAbnormal && !l.AbnormalByMean);
+            int only1  = lots.Count(l => l.IsAbnormal &&
+                (new[]{ l.AbnormalByMean, l.AbnormalByMedian, l.AbnormalByQ1, l.AbnormalByQ3 }.Count(b => b) == 1));
+
+            Console.WriteLine($"  4종 모두에서 abnormal     : {all4,3}개  <- 확실한 이상");
+            Console.WriteLine($"  1종에서만 abnormal        : {only1,3}개  <- 근거가 약함");
+            Console.WriteLine($"  평균 기준으로는 normal    : {noMean,3}개  <- ★ 평균 입력 모델이 못 잡을 후보");
+            /*
+                3단계 모델은 '평균 23차원'만 본다.
+                평균 기준으로 normal인 Lot을 abnormal이라 하고 찾으라 하면, 모델에게는 보이지 않는 이상을 찾으라는 요구가 된다.
+                이 값이 FN 7개와 비슷하면 원인 규명 완료.
+            */
+
+
+            // ---------- 라벨 보정 : 운전 조건 변경 구간 ----------
+            foreach (var lot in lots.Where(l => l.LotIndex >= 210 && l.LotIndex <= 217))
+                lot.IsAbnormal = false;
+            Console.WriteLine($"  [보정] Lot 210~217 8개를 normal로 재분류 (계량 조건 변경 구간)");
+            /*
+            근거는 Diagnose_CompareSegments 출력
+                - 위치 계열 5개 변수가 +2.5~2.8 시그마로 일관되게 평행 이동 (물리적으로 정합)
+                - Lot 내부 산포비 0.48 (normal의 절반, 열화라면 1.5 이상이어야 함)
+                - 배럴 온도 등 나머지 18개 변수는 정상 범위
+              -> 설비 이상이 아니라 계량 조건 변경으로 판단한다.
+
+             이 보정은 '성능을 올리려고' 하는 것이 아니라 '라벨이 틀렸으므로' 하는 것이다.
+              순서를 뒤집으면 데이터 조작이 된다. 근거를 먼저 확보했기에 정당하다.
+            */
+
         }
 
         private HashSet<int> FindAbnormalLots(List<LotSummary> lots, Func<LotSummary, float[]> selector, int featureCount, string label) // 대표값 1종에대해 컬럼별 IQR 이상치를 세어 4개 이상인 Lot를 찾는 메서드
